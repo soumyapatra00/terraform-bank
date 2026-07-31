@@ -60,4 +60,17 @@ Next, you will create an IAM Role that GitHub Actions can assume using the OIDC 
 ```
 11. Click **Update policy**. Copy the **ARN** of this role (e.g., `arn:aws:iam::123456789012:role/github-actions-ec2-deployer`). You will need it for GitHub.
 
+
+## Step 4: Configure GitHub Secrets
+
+1. Create a new repository on GitHub (e.g., matching the `<YOUR_GITHUB_REPO_NAME>` you specified in the trust policy).
+2. Navigate to your repository on GitHub.
+3. Click **Settings** -> **Secrets and variables** -> **Actions**.
+4. In the **Secrets** tab, click **New repository secret**:
+   - **Name**: `AWS_ROLE_ARN`
+   - **Value**: Enter the ARN of the IAM role you copied in Step 2 (e.g., `arn:aws:iam::123456789012:role/github-actions-ec2-deployer`).
+5. In the **Variables** tab, click **New repository variable**:
+   - **Name**: `AWS_REGION`
+   - **Value**: Enter your target region (e.g., `us-east-1`).
+
 ---
